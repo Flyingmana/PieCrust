@@ -31,11 +31,23 @@ which you'll find in `_counter`.
 Development in a container
 ==========================
 
-To develop on Linux with PHP 7.4, start Docker Desktop with Linux containers
-and install the VS Code Dev Containers extension. Open this repository in
-VS Code and select **Dev Containers: Reopen in Container**. The first
-container creation runs `composer install`, which creates or updates `vendor/`
-in the mounted checkout and uses `composer.lock` if present.
+To develop on Linux, start Docker Desktop with Linux containers and install
+the VS Code Dev Containers extension. Open this repository in VS Code, select
+**Dev Containers: Reopen in Container**, and choose **PieCrust (PHP 7.4)** or
+**PieCrust (PHP 8.4)**. Use separate VS Code windows to open both.
+
+The PHP 7.4 container runs `composer install` when first created, which
+creates or updates `vendor/` in the mounted checkout and uses `composer.lock`
+if present. Both containers share that checkout, including `vendor/` and
+`composer.lock`; use separate checkouts if different dependency installations
+are needed.
+
+The PHP 8.4 container is for upgrade work and does not automatically install
+dependencies: the current PHPUnit 5.6.8 requirement does not support PHP 8.4.
+Run `composer install` manually after updating the dependencies for PHP 8.4;
+do not bypass Composer's platform checks. See
+[the PHP upgrade plan](specs/php-upgrade/plan.md). This container does not
+establish PHP 8.4 application support.
 
 In the container terminal, run the tests with:
 

@@ -1,0 +1,7 @@
+{
+    "name": "PieCrust (PHP 8.4)",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "forwardPorts": [8080]
+}
