@@ -7,7 +7,7 @@ use PieCrust\Util\ServerHelper;
 
 class ServerHelperTest extends PieCrustTestCase
 {
-    public function getRequestUriDataProvider()
+    public static function getRequestUriDataProvider()
     {
         return array(
             // Standard QUERY
@@ -103,6 +103,7 @@ class ServerHelperTest extends PieCrustTestCase
     /**
      * @dataProvider getRequestUriDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getRequestUriDataProvider')]
     public function testGetRequestUri($server, $prettyUrls, $expectedRequestUri)
     {
         $actualUri = ServerHelper::getRequestUri($server, $prettyUrls);

@@ -13,7 +13,7 @@ use PieCrust\Mock\MockPieCrust;
 
 class PageBakerTest extends PieCrustTestCase
 {
-    public function getOutputPathDataProvider()
+    public static function getOutputPathDataProvider()
     {
         return array(
             // Pretty URLs
@@ -104,6 +104,7 @@ class PageBakerTest extends PieCrustTestCase
     /**
      * @dataProvider getOutputPathDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getOutputPathDataProvider')]
     public function testGetOutputPath($uri, $pageNumber, $prettyUrls, $expectedPath)
     {
         $app = new MockPieCrust();
@@ -119,7 +120,7 @@ class PageBakerTest extends PieCrustTestCase
         $this->assertEquals($expectedPath, $path);
     }
 
-    public function pageBakeDataProvider()
+    public static function pageBakeDataProvider()
     {
         return array(
             array(false, 'blah', null, 'blah.html'),
@@ -132,6 +133,7 @@ class PageBakerTest extends PieCrustTestCase
     /**
      * @dataProvider pageBakeDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('pageBakeDataProvider')]
     public function testPageBake($prettyUrls, $name, $extraPageConfig, $expectedName)
     {
         $pageConfig = array(
@@ -171,7 +173,7 @@ class PageBakerTest extends PieCrustTestCase
         );
     }
 
-    public function autoFormatPageBakeDataProvider()
+    public static function autoFormatPageBakeDataProvider()
     {
         return array(
             array(false, 'blah', 'blah.md', "BLAH\n====\n", 'blah.html', "<h1>BLAH</h1>"),
@@ -187,6 +189,7 @@ class PageBakerTest extends PieCrustTestCase
     /**
      * @dataProvider autoFormatPageBakeDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('autoFormatPageBakeDataProvider')]
     public function testAutoFormatPageBake($prettyUrls, $uri, $name, $contents, $expectedName, $expectedContents)
     {
         $fs = MockFileSystem::create()
@@ -223,7 +226,7 @@ class PageBakerTest extends PieCrustTestCase
         );
     }
 
-    public function singlePageBakeDataProvider()
+    public static function singlePageBakeDataProvider()
     {
         return array(
             array(false, 'blah', 'blah.html'),
@@ -237,6 +240,7 @@ class PageBakerTest extends PieCrustTestCase
     /**
      * @dataProvider singlePageBakeDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('singlePageBakeDataProvider')]
     public function testSinglePageBake($prettyUrls, $name, $expectedName)
     {
         $fs = MockFileSystem::create()
@@ -283,7 +287,7 @@ EOD
         );
     }
 
-    public function multiplePageBakeDataProvider()
+    public static function multiplePageBakeDataProvider()
     {
         return array(
             array(false, 'blah', 'blah.html', 'blah/2.html'),
@@ -297,6 +301,7 @@ EOD
     /**
      * @dataProvider multiplePageBakeDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('multiplePageBakeDataProvider')]
     public function testMultiplePageBake($prettyUrls, $name, $expectedName1, $expectedName2)
     {
         $fs = MockFileSystem::create()
@@ -354,7 +359,7 @@ EOD
         );
     }
 
-    public function pageWithAssetDataProvider()
+    public static function pageWithAssetDataProvider()
     {
         return array(
             array('/', false, 'blah', 'blah.html', '/blah/foo.txt'),
@@ -372,6 +377,7 @@ EOD
     /**
      * @dataProvider pageWithAssetDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('pageWithAssetDataProvider')]
     public function testPageWithAsset($siteRoot, $prettyUrls, $name, $expectedName, $expectedAsset)
     {
         $fs = MockFileSystem::create()

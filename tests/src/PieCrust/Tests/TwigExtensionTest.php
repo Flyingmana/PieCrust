@@ -142,6 +142,7 @@ class TwigExtensionTest extends PieCrustTestCase
     /**
      * @dataProvider urlFunctionsDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('urlFunctionsDataProvider')]
     public function testUrlFunctions($siteConfig, $expectedOutput)
     {
         $fs = MockFileSystem::create()
@@ -236,6 +237,7 @@ EOD
     /**
      * @dataProvider urlFunctionsWithTwoBlogsDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('urlFunctionsWithTwoBlogsDataProvider')]
     public function testUrlFunctionsWithTwoBlogs($siteConfig, $expectedOutput)
     {
         if (!isset($siteConfig['site']))
@@ -268,7 +270,7 @@ EOD
         $this->assertEquals($expectedOutput, $lines);
     }
 
-    public function urlFunctionsWithUnicodeDataProvider()
+    public static function urlFunctionsWithUnicodeDataProvider()
     {
         return array(
             array(false, 'des espaces', '/tag/des-espaces'),
@@ -290,6 +292,7 @@ EOD
     /**
      * @dataProvider urlFunctionsWithUnicodeDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('urlFunctionsWithUnicodeDataProvider')]
     public function testUrlFunctionsWithUnicode($slugifyMode, $in, $out)
     {
         $config = array('site' => array('pretty_urls' => true));
@@ -353,12 +356,12 @@ EOD;
         $this->assertEquals($expected, $actual);
     }
 
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->oldLocale = setlocale(LC_ALL, '0');
     }
 
-    protected function tearDown()
+    protected function tearDown(): void
     {
         setlocale(LC_ALL, $this->oldLocale);
     }

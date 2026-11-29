@@ -10,38 +10,30 @@ use PieCrust\Util\PathHelper;
 
 class PageTest extends PieCrustTestCase
 {
-    /**
-     * @expectedException \InvalidArgumentException
-     */
     public function testCreatePageFromNullUri()
     {
+        $this->expectException('\InvalidArgumentException');
         $app = new MockPieCrust();
         Page::createFromUri($app, null);
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     */
     public function testCreatePageFromNullPath()
     {
+        $this->expectException('\InvalidArgumentException');
         $app = new MockPieCrust();
         Page::createFromPath($app, null);
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     */
     public function testCreatePageFromInvalidPath()
     {
+        $this->expectException('\InvalidArgumentException');
         $app = new MockPieCrust();
         Page::createFromPath($app, 'something/missing.html');
     }
 
-    /**
-     * @expectedException \PieCrust\PieCrustException
-     */
     public function testCreateInvalidPage()
     {
+        $this->expectException('\PieCrust\PieCrustException');
         $app = MockFileSystem::create()->getApp();
         Page::createFromUri($app, 'something/missing.html');
     }

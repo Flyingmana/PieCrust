@@ -20,7 +20,6 @@
         "twig/twig": "~v1.42.5",
         "mustache/mustache": "~2",
         "geshi/geshi": "1.0.*",
-        "leafo/lessphp": "0.3.*",
         "netcarver/textile": "~v3.5.1",
         "bolt80/stupidhttp": "v0.2.0",
         "psr/log": "v1.1.0",
@@ -30,12 +29,13 @@
         "talesoft/tale-factory": "^0.3",
         "pear/console_getopt": "^1.4",
         "pear/pear-core-minimal": "^1.10",
-        "pear/console_commandline": "^1.2"
+        "pear/console_commandline": "^1.2",
+        "wikimedia/less.php": "^2.0 || ^3.2 || ^4.4 || ^5.0"
 
     },
     "require-dev": {
-		"phpunit/phpunit": "v5.6.8",
-        "mikey179/vfsstream": "v1.6.5"
+		"phpunit/phpunit": "^7.5 || ^9.6 || ^12.5",
+        "mikey179/vfsstream": "^1.6.12"
 	},
     "autoload": {
         "psr-0": {

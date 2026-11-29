@@ -11,7 +11,7 @@ use PieCrust\Mock\MockFileSystem;
 
 class TemplateRenderingTest extends PieCrustTestCase
 {
-    public function renderTemplateDataProvider()
+    public static function renderTemplateDataProvider()
     {
         $data = array();
 
@@ -38,6 +38,7 @@ class TemplateRenderingTest extends PieCrustTestCase
     /**
      * @dataProvider renderTemplateDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('renderTemplateDataProvider')]
     public function testTemplateRendering($testFilename, $expectedResultsFilename)
     {
         // Render our template.

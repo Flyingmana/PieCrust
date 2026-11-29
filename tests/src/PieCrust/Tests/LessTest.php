@@ -9,18 +9,20 @@ use PieCrust\Mock\MockFileSystem;
 
 class LessTest extends PieCrustTestCase
 {
-    public function lessDataProvider()
+    public static function lessDataProvider()
     {
         return array(
-            array(false),
-            array(true)
+            array(false, true),
+            array(false, false),
+            array(true, true)
         );
     }
 
     /**
      * @dataProvider lessDataProvider
      */
-    public function testLess($usingJsTool)
+    #[\PHPUnit\Framework\Attributes\DataProvider('lessDataProvider')]
+    public function testLess($usingJsTool, $useCache)
     {
         $fs = MockFileSystem::create(true, true)
             ->withTemplate('default', '{{content|raw}}')
@@ -55,7 +57,7 @@ EOD
             ));
         }
 
-        $pc = $fs->getApp();
+        $pc = $fs->getApp(array('cache' => $useCache));
         $baker = new PieCrustBaker($pc);
         $baker->bake();
 
@@ -65,6 +67,26 @@ EOD
 }
 .foo .bar {
   border: 1px;
+}
+
+EOD
+            ,
+            file_get_contents($fs->url('kitchen/_counter/screen.css'))
+        );
+    }
+
+    public function testLessDivisionUsesLegacyMath()
+    {
+        $fs = MockFileSystem::create(true, true)
+            ->withTemplate('default', '{{content|raw}}')
+            ->withAsset('screen.less', '.foo { width: 8px / 2; }');
+
+        $baker = new PieCrustBaker($fs->getApp());
+        $baker->bake();
+
+        $this->assertEquals(<<<EOD
+.foo {
+  width: 4px;
 }
 
 EOD

@@ -13,7 +13,9 @@ quietly raising the minimum.
 
 ## Current starting points
 
-- `composer.json` declares PHP 7.1, PEAR packages and PHPUnit 5.6.8.
+- `composer.json` declares PHP 7.1 and PEAR packages. The original test setup
+  used PHPUnit 5.6.8; the first upgrade step selects PHPUnit 7.5, 9.6 or
+  12.5 according to the PHP version.
   `piecrust` checks PHP 7.1, while `bin/chef.php` and `build/install.php`
   contain older minimum-version checks.
 - `piecrust.php` configures PEAR paths and class loading. The command layer
@@ -72,11 +74,26 @@ from `src/PieCrust/Compiler.php` while retaining unrelated include paths
 needed by other libraries. Inspect the actual built artifact as well.
 
 Use PHP 7.1-compatible syntax and preserve the declared runtime minimum.
-Select test-tool versions and, if necessary, per-version dependency resolution
-so both PHP 7.1 and 8.4 can be tested without ignoring platform requirements.
+Use PHPUnit 7.5, 9.6 or 12.5 according to the PHP version, with vfsStream
+1.6.12 or newer in the 1.x line. Retain PHPUnit 7/9 data-provider docblocks
+alongside PHPUnit 12 attributes, and use compatible test APIs across versions.
+Provide per-version dependency resolution so both PHP 7.1 and 8.4 can be
+tested without ignoring platform requirements.
 Do not assume a single lock file generated on 8.4 is installable on 7.1:
 prove both installations and document any separate test dependency setup.
 Update the test base and its callers for the selected PHPUnit API.
+
+Replace the abandoned `leafo/lessphp` compiler with Wikimedia's maintained
+`wikimedia/less.php` fork. Its `lessc.inc.php` adapter preserves the existing
+`lessc` API used by `LessProcessor`; allow `^2.0 || ^3.2 || ^4.4 || ^5.0` so
+Composer can select the highest compatible release for each runtime. The
+minimum PHP requirements vary by release: v2.0.0 allows PHP 7.1, v3.2.1 and
+v4.4.1 require PHP 7.2.9 and 7.4.3 respectively, and v5.5.1 requires PHP 8.1.
+Set the adapter's `math` option to `always` to preserve the legacy compiler's
+unparenthesized arithmetic, and include the compiler version in the cache key
+so prior compiler output is not reused. Verify cached and uncached compilation
+and generated CSS on the target runtimes; declared PHP floors are not proof of
+runtime compatibility.
 
 ### Command line
 

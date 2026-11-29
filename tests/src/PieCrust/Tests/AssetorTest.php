@@ -10,7 +10,7 @@ use PieCrust\Mock\MockFileSystem;
 
 class AssetorTest extends PieCrustTestCase
 {
-    public function assetorDataProvider()
+    public static function assetorDataProvider()
     {
         return array(
             array(
@@ -43,6 +43,7 @@ class AssetorTest extends PieCrustTestCase
     /**
      * @dataProvider assetorDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('assetorDataProvider')]
     public function testAssetor($fsCreator, $expectedAssets)
     {
         $fs = $fsCreator();
@@ -58,11 +59,9 @@ class AssetorTest extends PieCrustTestCase
         }
     }
 
-    /**
-     * @expectedException \PieCrust\PieCrustException
-     */
     public function testMissingAsset()
     {
+        $this->expectException('\PieCrust\PieCrustException');
         $fs = MockFileSystem::create()->withPage('foo/bar');
         $pc = new PieCrust(array('root' => $fs->getAppRoot()));
         $page = Page::createFromUri($pc, 'foo/bar', false);
@@ -70,11 +69,9 @@ class AssetorTest extends PieCrustTestCase
         $tmp = isset($assetor['blah']);
     }
 
-    /**
-     * @expectedException \PieCrust\PieCrustException
-     */
     public function testSeveralAssetsWithSameFilename()
     {
+        $this->expectException('\PieCrust\PieCrustException');
         $fs = MockFileSystem::create()
             ->withPage('foo/bar')
             ->withPageAsset('foo/bar', 'one.txt', 'one')

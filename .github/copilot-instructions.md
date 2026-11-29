@@ -66,6 +66,39 @@ pages, posts, configuration, and templates, then serves or bakes the site.
 - Add or update focused PHPUnit tests for behavior changes. Follow the existing
   `*Test.php` naming and test-case patterns; use the test mocks and fixtures
   where appropriate.
-- Run the test suite with `php ./vendor/bin/phpunit tests/src` (or `make test`).
+- Run the test suite with
+  `php ./vendor/bin/phpunit -c tests/phpunit.xml.dist tests/src` so the test
+  bootstrap is loaded.
 - Do not modify tests or production behavior merely to accommodate unrelated
   pre-existing failures.
+
+## Development containers
+
+- The selectable VS Code Dev Container configurations are
+  `.devcontainer/php74/` and `.devcontainer/php84/`. Use PHP 7.4 for the
+  legacy baseline and PHP 8.4 for upgrade investigation; neither configuration
+  changes the PHP 7.1 compatibility requirement or proves PHP 8.4 support.
+- In VS Code, use **Dev Containers: Reopen in Container** and select the
+  desired version. The PHP 7.4 configuration runs `composer install` on first
+  creation; PHP 8.4 intentionally does not, because the current PHPUnit
+  requirement is incompatible with PHP 8.4.
+- Both configurations mount the checkout, so `vendor/` and `composer.lock`
+  are shared. Installing dependencies can change them for both containers;
+  use separate checkouts when testing different dependency sets. Do not ignore
+  Composer platform requirements to make PHP 8.4 appear supported.
+- When VS Code is unavailable, build and run the same Dockerfiles directly.
+  For example, from the repository root in Windows PowerShell:
+
+  ```powershell
+  docker build -t piecrust-dev-php74 .devcontainer\php74
+  docker run --rm --mount "type=bind,source=$($PWD.Path),target=/workspace" --workdir /workspace piecrust-dev-php74 php ./vendor/bin/phpunit -c tests/phpunit.xml.dist tests/src
+  ```
+
+  For PHP 8.4, build `.devcontainer\php84` under a different image tag and
+  substitute that tag in the run command. Direct `docker run` does not execute
+  Dev Container lifecycle commands; dependencies must already be installed
+  for the selected PHP version.
+- The PHP 7.4 test suite has existing failures, and the legacy `bin/chef.php`
+  entry point references a missing class. Report observed failures rather than
+  assuming the container fixes them. For preview servers, bind to `0.0.0.0`;
+  the VS Code configurations forward port 8080.

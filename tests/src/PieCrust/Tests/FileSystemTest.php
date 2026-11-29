@@ -12,7 +12,7 @@ use PieCrust\Mock\MockPieCrust;
 
 class FileSystemTest extends PieCrustTestCase
 {
-    public function getPostFilesDataProvider()
+    public static function getPostFilesDataProvider()
     {
         return array(
             array('flat'),
@@ -24,6 +24,7 @@ class FileSystemTest extends PieCrustTestCase
     /**
      * @dataProvider getPostFilesDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getPostFilesDataProvider')]
     public function testGetPostFiles($fsType)
     {
         $pc = new MockPieCrust();
@@ -87,7 +88,7 @@ class FileSystemTest extends PieCrustTestCase
         $this->assertTrue(is_file($postFile->path));
     }
     
-    public function getPostPathInfoDataProvider()
+    public static function getPostPathInfoDataProvider()
     {
         return array(
             array('flat', null),
@@ -108,6 +109,7 @@ class FileSystemTest extends PieCrustTestCase
     /**
      * @dataProvider getPostPathInfoDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getPostPathInfoDataProvider')]
     public function testGetPostPathInfo($fsType, $wildcardComponent)
     {
         $pc = new MockPieCrust();

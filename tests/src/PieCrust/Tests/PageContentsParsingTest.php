@@ -15,7 +15,7 @@ use PieCrust\Mock\MockPieCrust;
 
 class PageContentsParsingTest extends PieCrustTestCase
 {
-    public function parsePageContentsDataProvider()
+    public static function parsePageContentsDataProvider()
     {
         $data = array();
 
@@ -38,6 +38,7 @@ class PageContentsParsingTest extends PieCrustTestCase
     /**
      * @dataProvider parsePageContentsDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('parsePageContentsDataProvider')]
     public function testParsePageContents($testFilename, $expectedResultsFilename)
     {
         $fs = MockFileSystem::create()->withPagesDir();
@@ -170,6 +171,7 @@ class PageContentsParsingTest extends PieCrustTestCase
     /**
      * @dataProvider autoFormatExtensionsDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('autoFormatExtensionsDataProvider')]
     public function testAutoFormatExtensions($uri, $expectedFormat, $expectedContents)
     {
         $fs = MockFileSystem::create(true, true)
