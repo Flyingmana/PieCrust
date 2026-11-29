@@ -83,6 +83,18 @@ Do not assume a single lock file generated on 8.4 is installable on 7.1:
 prove both installations and document any separate test dependency setup.
 Update the test base and its callers for the selected PHPUnit API.
 
+Replace the abandoned `leafo/lessphp` compiler with Wikimedia's maintained
+`wikimedia/less.php` fork. Its `lessc.inc.php` adapter preserves the existing
+`lessc` API used by `LessProcessor`; allow `^2.0 || ^3.2 || ^4.4 || ^5.0` so
+Composer can select the highest compatible release for each runtime. The
+minimum PHP requirements vary by release: v2.0.0 allows PHP 7.1, v3.2.1 and
+v4.4.1 require PHP 7.2.9 and 7.4.3 respectively, and v5.5.1 requires PHP 8.1.
+Set the adapter's `math` option to `always` to preserve the legacy compiler's
+unparenthesized arithmetic, and include the compiler version in the cache key
+so prior compiler output is not reused. Verify cached and uncached compilation
+and generated CSS on the target runtimes; declared PHP floors are not proof of
+runtime compatibility.
+
 ### Command line
 
 `PieCrust\Command\Command` currently builds a PEAR parser from registered

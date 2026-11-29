@@ -62,6 +62,14 @@ These failures remain visible and are not a claim of PHP 8 support. A
 reproducible per-version lock strategy remains to be verified; the repository
 currently ignores its lock file.
 
+The additional LESS parse error was fixed by replacing abandoned
+`leafo/lessphp` with Wikimedia's maintained compiler adapter (see step 2
+below). The focused `LessTest` now passes on PHP 8.3, 8.4 and 8.6 with
+4 tests, 3 assertions and 1 incomplete test on each runtime; the external
+`lessc` CLI is unavailable. The adapter's PHP 7.1-compatible v2.0.0 release
+was also exercised directly on PHP 7.1. The earlier full-suite results have
+not yet been rerun, and the startup `E_STRICT` deprecation remains.
+
 ### PHP 7.4 baseline (29 November 2026)
 
 In an isolated PHP 7.4.33 container, with the existing installed dependencies,
@@ -121,6 +129,10 @@ Depends on the test infrastructure in step 0 and inventory in step 1.
   every published PHP version, including 7.1.0 and 8.4. Account for the
   unmaintained Console 3.4 and 4.4 lines and 4.4's PHP 7.1.3 minimum; do not
   infer working runtime compatibility from Composer constraints.
+- [x] Replace abandoned `leafo/lessphp` with `wikimedia/less.php` using
+  `^2.0 || ^3.2 || ^4.4 || ^5.0`. Preserve legacy math behavior and ensure
+  the compiler version changes the cache key. Focused tests pass on PHP 8.3,
+  8.4 and 8.6; PHP 7.1 successfully compiled a division expression with v2.0.0.
 - [ ] Extend the step 0 Composer and PHPUnit setup to each PHP version in the
   published matrix. Verify clean installs, with and without development
   dependencies, and run Composer platform checks without platform overrides.

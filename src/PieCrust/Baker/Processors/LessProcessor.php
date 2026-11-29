@@ -28,9 +28,10 @@ class LessProcessor extends SimpleFileProcessor
         if ($this->jsToolOptions === false)
         {
             $less = new \lessc();
+            $less->setOption('math', 'always');
             if ($this->pieCrust->isCachingEnabled())
             {
-                $cacheUri = 'less/' . sha1($inputPath);
+                $cacheUri = 'less/' . sha1($inputPath . '|' . \lessc::$VERSION);
                 $cacheData = $this->readCacheData($cacheUri);
                 if ($cacheData)
                 {
