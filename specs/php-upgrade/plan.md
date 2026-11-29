@@ -9,7 +9,44 @@ newer stable releases are follow-up milestones, not automatic claims of
 support. Preserve PHP 7.1 and existing behavior unless a policy or migration
 change is explicitly approved.
 
+## 0. Upgrade PHPUnit first
+
+This is the first implementation phase, before the PEAR and runtime changes.
+The existing PHPUnit 5.6.8 dependency restricts development installs to PHP
+versions below 8.
+
+- [ ] Record the existing test command, discovered tests and baseline results
+  on an available compatible PHP version before changing the test runner.
+  Record environment and pre-existing failures rather than masking them.
+- [ ] Select and install a maintained PHPUnit release that runs on PHP 8.4;
+  prefer one that also runs on PHP 8.6. Evaluate
+  [PHPUnit 13.4](https://phpunit.de/supported-versions.html) first: its
+  [13.4.8 package](https://packagist.org/packages/phpunit/phpunit) requires
+  PHP 8.4.1 or later. Verify the actual chosen release and dependency tree on
+  PHP 8.4 and, if available, 8.6; Composer constraints alone are not proof.
+  If testing PHP 8.4.0 is required, use a compatible test-runner version
+  instead of silently excluding it.
+- [ ] Preserve the PHP 7.1 support policy: provide reproducible, version-
+  appropriate PHPUnit and Composer dependency setups for 7.1 and the modern
+  test environment, without ignored platform requirements. A modern PHPUnit
+  version need not itself run on 7.1, but the same intended tests must remain
+  runnable there. Prove the setup rather than assuming a single lock file
+  works on both; request approval if maintaining it is infeasible.
+- [ ] Update test dependency manifests and lock data, test bootstrap,
+  configuration, `PieCrustTestCase` and affected test APIs for the chosen
+  runners. Preserve test intent and coverage; do not alter production behavior
+  or assertions just to make unrelated failures pass.
+- [ ] On PHP 8.4, verify a clean install, PHPUnit startup, test discovery and
+  execution. Compare results with the baseline and record application or
+  dependency incompatibilities for subsequent phases. Also try PHP 8.6 when
+  available and record its result separately; do not claim application support
+  based on PHPUnit starting. Run the legacy-version test setup on PHP 7.1.
+  The full suite must pass at the release gate, not necessarily before the
+  runtime upgrade.
+
 ## 1. Establish the baseline
+
+Depends on the test infrastructure work in step 0.
 
 - [ ] Inventory the currently published PHP support, extensions, installation
   and distribution paths, CLI commands and their arguments, options, aliases,
@@ -18,17 +55,18 @@ change is explicitly approved.
   runner, baker null loggers, server file logger and both database importers.
   Inventory other runtime and development dependencies, generated builds,
   and PHP incompatibilities in application code and dependencies.
-- [ ] Run the existing suite and representative CLI, web, bake, build and
-  import workflows in the available baseline environment. Record failures and
-  missing prerequisites separately; do not treat existing failures as passing
-  behavior or change the contract to match an accidental failure.
+- [ ] Run representative CLI, web, bake, build and import workflows in the
+  available baseline environment. Combine these results with the suite
+  baseline from step 0. Record failures and missing prerequisites separately;
+  do not treat existing failures as passing behavior or change the contract
+  to match an accidental failure.
 - [ ] Add focused regression tests or fixtures for observable existing CLI
   and site behavior before changing the parser. Cover successful and invalid
   commands, help, exit status, representative rendering and baked output.
 
 ## 2. Resolve dependencies and test infrastructure
 
-Depends on the inventory in step 1.
+Depends on the test infrastructure in step 0 and inventory in step 1.
 
 - [ ] Evaluate Symfony Console for `console_commandline` and its formatter for
   benchmark color, and PHP's argument vector for `console_getopt`, as mapped
@@ -44,14 +82,12 @@ Depends on the inventory in step 1.
   every published PHP version, including 7.1.0 and 8.4. Account for the
   unmaintained Console 3.4 and 4.4 lines and 4.4's PHP 7.1.3 minimum; do not
   infer working runtime compatibility from Composer constraints.
-- [ ] Determine a reproducible Composer and PHPUnit setup for each PHP version
-  in the published matrix. Verify clean installs, with and without development
+- [ ] Extend the step 0 Composer and PHPUnit setup to each PHP version in the
+  published matrix. Verify clean installs, with and without development
   dependencies, and run Composer platform checks without platform overrides.
-  If a single lock file cannot support both ends, document and implement the
-  separate resolution or lock setup rather than assuming it works.
-- [ ] Update dependency manifests and lock data, test bootstrap, test base
-  class and callers as needed. Ensure both production and development
-  dependency trees are PEAR-free and the test runner works on each version.
+- [ ] Update remaining dependency manifests and lock data as replacements
+  are selected. Ensure both production and development dependency trees are
+  PEAR-free and the test runner works on each version.
 - [ ] If the required compatible dependency or test setup is impossible,
   stop and obtain approval for a compatibility-policy or design change
   before raising the minimum version or excluding a supported workflow.
