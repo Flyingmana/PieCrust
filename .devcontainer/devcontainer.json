@@ -1,0 +1,8 @@
+{
+    "name": "PieCrust (PHP 7.4)",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "forwardPorts": [8080],
+    "postCreateCommand": "composer install --no-interaction --prefer-dist"
+}

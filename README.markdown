@@ -28,6 +28,29 @@ post` to create pages and posts, and edit those in your favorite text editor.
 When you're happy, run `../bin/chef bake` to generate the final static website,
 which you'll find in `_counter`.
 
+Development in a container
+==========================
+
+To develop on Linux with PHP 7.4, start Docker Desktop with Linux containers
+and install the VS Code Dev Containers extension. Open this repository in
+VS Code and select **Dev Containers: Reopen in Container**. The first
+container creation runs `composer install`, which creates or updates `vendor/`
+in the mounted checkout and uses `composer.lock` if present.
+
+In the container terminal, run the tests with:
+
+    php ./vendor/bin/phpunit -c tests/phpunit.xml.dist tests/src
+
+The test suite currently has existing failures on PHP 7.4. The legacy
+`bin/chef.php` entry point also refers to a missing class, so the Quickstart
+preview commands above do not currently work in this checkout. When serving
+a site, bind the server to `0.0.0.0` and disable browser auto-launch; port
+8080 is forwarded by the container configuration.
+
+PHP 7.4 is end-of-life; this container is for legacy development and testing,
+not production deployment. Dependency installation and application behavior
+may still be affected by existing compatibility issues.
+
 
 Branches
 ========
