@@ -5,6 +5,9 @@ PieCrust is a static website generator and lightweight CMS that's all managed
 with text files. No complex setup, databases, or administrative panels.
 Simple, beautiful, and yummy.
 
+> **Warning:** This fork is maintained primarily with the help of AI tooling.
+> Review changes carefully before relying on them in production.
+
 For more information, along with the complete documentation, visit [the
 official website](http://bolt80.com/piecrust/).
 
