@@ -7,7 +7,7 @@ use PieCrust\Util\Configuration;
 
 class ConfigurationTest extends PieCrustTestCase
 {
-    public function configurationDataProvider()
+    public static function configurationDataProvider()
     {
         return array(
             array(
@@ -43,6 +43,7 @@ class ConfigurationTest extends PieCrustTestCase
     /**
      * @dataProvider configurationDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('configurationDataProvider')]
     public function testConfiguration($config, $expectedConfig)
     {
         $pc = new Configuration($config);

@@ -34,8 +34,8 @@
 
     },
     "require-dev": {
-		"phpunit/phpunit": "v5.6.8",
-        "mikey179/vfsstream": "v1.6.5"
+		"phpunit/phpunit": "^7.5 || ^9.6 || ^12.5",
+        "mikey179/vfsstream": "^1.6.12"
 	},
     "autoload": {
         "psr-0": {

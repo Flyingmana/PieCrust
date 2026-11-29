@@ -9,7 +9,7 @@ use PieCrust\Mock\MockFileSystem;
 
 class PieCrustConfigurationTest extends PieCrustTestCase
 {
-    public function configurationDataProvider()
+    public static function configurationDataProvider()
     {
         return array(
             array(
@@ -60,6 +60,7 @@ class PieCrustConfigurationTest extends PieCrustTestCase
     /**
      * @dataProvider configurationDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('configurationDataProvider')]
     public function testConfiguration($config, $expectedConfig)
     {
         $pc = new PieCrustConfiguration();
@@ -86,7 +87,7 @@ class PieCrustConfigurationTest extends PieCrustTestCase
         $this->assertEquals("http://without-slash/", $pc->getValue('site/root')); // should have added the trailing slash.
     }
 
-    public function templateDirectoriesDataProvider()
+    public static function templateDirectoriesDataProvider()
     {
         return array(
             array(
@@ -130,6 +131,7 @@ class PieCrustConfigurationTest extends PieCrustTestCase
     /**
      * @dataProvider templateDirectoriesDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('templateDirectoriesDataProvider')]
     public function testTemplateDirectories($config, $expectedDirs)
     {
         $config = array('site' => array(
@@ -154,7 +156,7 @@ class PieCrustConfigurationTest extends PieCrustTestCase
         );
     }
 
-    public function templateDirectoriesWithTemeDataProvider()
+    public static function templateDirectoriesWithTemeDataProvider()
     {
         return array(
             array(
@@ -185,6 +187,7 @@ class PieCrustConfigurationTest extends PieCrustTestCase
     /**
      * @dataProvider templateDirectoriesWithTemeDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('templateDirectoriesWithTemeDataProvider')]
     public function testTemplateDirectoriesWithTheme($config, $themeConfig, $expectedDirs)
     {
         if ($config != null)

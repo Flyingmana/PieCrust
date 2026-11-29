@@ -10,7 +10,7 @@ use PieCrust\Mock\MockPieCrust;
 
 class PieCrustHelperTest extends PieCrustTestCase
 {
-    public function formatUriDataProviderWhenRun()
+    public static function formatUriDataProviderWhenRun()
     {
         return array(
             array('', '/'),
@@ -68,6 +68,7 @@ class PieCrustHelperTest extends PieCrustTestCase
     /**
      * @dataProvider formatUriDataProviderWhenRun
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('formatUriDataProviderWhenRun')]
     public function testFormatUriWhenRun($pageUri, $expectedUri, $siteRoot = '/', $prettyUrls = true, $debug = false)
     {
         $fs = MockFileSystem::create();
@@ -87,7 +88,7 @@ class PieCrustHelperTest extends PieCrustTestCase
         $this->assertEquals($expectedUri, $uri);
     }
 
-    public function formatUriDataProviderWhenBaked()
+    public static function formatUriDataProviderWhenBaked()
     {
         return array(
             array('', '/'),
@@ -149,6 +150,7 @@ class PieCrustHelperTest extends PieCrustTestCase
     /**
      * @dataProvider formatUriDataProviderWhenBaked
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('formatUriDataProviderWhenBaked')]
     public function testFormatUriWhenBaked($pageUri, $expectedUri, $siteRoot = '/', $prettyUrls = true, $debug = false, $trailingSlash = false)
     {
         $fs = MockFileSystem::create();

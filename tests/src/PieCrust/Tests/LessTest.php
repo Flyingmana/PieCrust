@@ -9,7 +9,7 @@ use PieCrust\Mock\MockFileSystem;
 
 class LessTest extends PieCrustTestCase
 {
-    public function lessDataProvider()
+    public static function lessDataProvider()
     {
         return array(
             array(false),
@@ -20,6 +20,7 @@ class LessTest extends PieCrustTestCase
     /**
      * @dataProvider lessDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('lessDataProvider')]
     public function testLess($usingJsTool)
     {
         $fs = MockFileSystem::create(true, true)

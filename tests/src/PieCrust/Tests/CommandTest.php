@@ -8,7 +8,7 @@ use PieCrust\Mock\MockFileSystem;
 
 class CommandTest extends PieCrustTestCase
 {
-    public function preparePostDataProvider()
+    public static function preparePostDataProvider()
     {
         $year = date('Y');
         $month = date('m');
@@ -22,6 +22,7 @@ class CommandTest extends PieCrustTestCase
     /**
      * @dataProvider preparePostDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('preparePostDataProvider')]
     public function testPreparePost($configFs, $slug, $expectedPath)
     {
         $fs = MockFileSystem::create()
@@ -33,7 +34,7 @@ class CommandTest extends PieCrustTestCase
         $this->assertFileExists($fullExpectedPath);
     }
 
-    public function findDataProvider()
+    public static function findDataProvider()
     {
         return array(
             array(
@@ -83,6 +84,7 @@ class CommandTest extends PieCrustTestCase
     /**
      * @dataProvider findDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('findDataProvider')]
     public function testFind($what, $expected)
     {
         $fs = MockFileSystem::create()

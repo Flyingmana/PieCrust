@@ -10,13 +10,13 @@ use PieCrust\Mock\MockPieCrust;
 
 class PaginationDataTest extends PieCrustTestCase
 {
-    public function pageMetadataDataProvider()
+    public static function pageMetadataDataProvider()
     {
         return array(
-            $this->makeTestParameters(array(
+            self::makeTestParameters(array(
                 'title' => 'A title'
             )),
-            $this->makeTestParameters(array(
+            self::makeTestParameters(array(
                 'something' => array(
                     'nested' => true,
                     'foo' => 'bar'
@@ -28,6 +28,7 @@ class PaginationDataTest extends PieCrustTestCase
     /**
      * @dataProvider pageMetadataDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('pageMetadataDataProvider')]
     public function testPageMetadata($pageConfig, $pageContents, $expectedValues)
     {
         $fs = MockFileSystem::create()
@@ -79,7 +80,7 @@ EOD;
         $this->assertEquals($summary, $data['summary']);
     }
 
-    private function makeTestParameters(array $custom, $contents = '')
+    private static function makeTestParameters(array $custom, $contents = '')
     {
         $expected = $custom;
         $expected['url'] = 'http://whatever/foo';

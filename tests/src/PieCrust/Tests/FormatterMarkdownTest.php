@@ -15,7 +15,7 @@ use PieCrust\Mock\MockPieCrust;
 
 class FormatterMarkdownTest extends PieCrustTestCase
 {
-    public function simpleTextsDataProvider()
+    public static function simpleTextsDataProvider()
     {
         $data = array();
         $data[] = ["*This* is a **sidebar**!",
@@ -29,6 +29,7 @@ class FormatterMarkdownTest extends PieCrustTestCase
     /**
      * @dataProvider simpleTextsDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('simpleTextsDataProvider')]
     public function testSimpleTests($text, $expect)
     {
         $fs = MockFileSystem::create()

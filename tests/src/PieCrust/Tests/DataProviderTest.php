@@ -28,7 +28,7 @@ class TestDataProvider extends DataProvider
 
 class DataProviderTest extends PieCrustTestCase
 {
-    public function dataProviderDataProvider()
+    public static function dataProviderDataProvider()
     {
         return array(
             array('blah', 'whatever', 'blah', 'whatever'),
@@ -40,6 +40,7 @@ class DataProviderTest extends PieCrustTestCase
      * @dataProvider dataProviderDataProvider
      * (OMG! Inception!)
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderDataProvider')]
     public function testDataProvider($endPoint, $value, $accessor, $accessedValue)
     {
         $fs = MockFileSystem::create();
@@ -67,6 +68,7 @@ class DataProviderTest extends PieCrustTestCase
     /**
      * @dataProvider dataProviderDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderDataProvider')]
     public function testDataProviderInTemplate($endPoint, $value, $accessor, $accessedValue)
     {
         $fs = MockFileSystem::create();

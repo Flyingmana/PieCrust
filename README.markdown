@@ -43,11 +43,14 @@ if present. Both containers share that checkout, including `vendor/` and
 are needed.
 
 The PHP 8.4 container is for upgrade work and does not automatically install
-dependencies: the current PHPUnit 5.6.8 requirement does not support PHP 8.4.
-Run `composer install` manually after updating the dependencies for PHP 8.4;
-do not bypass Composer's platform checks. See
-[the PHP upgrade plan](specs/php-upgrade/plan.md). This container does not
-establish PHP 8.4 application support.
+dependencies. Run `composer install` manually without bypassing platform
+checks. A fresh dependency resolution selects PHPUnit 9.6 on PHP 7.4 and
+PHPUnit 12.5 on PHP 8.4. A lock file resolved for one version is not
+necessarily installable on the other; use separate checkouts and, when needed,
+run `composer update --with-all-dependencies` in the relevant container to
+resolve its dependencies. The lock file is currently ignored by Git.
+See [the PHP upgrade plan](specs/php-upgrade/plan.md). Installing PHPUnit
+does not establish PHP 8.4 application support.
 
 In the container terminal, run the tests with:
 

@@ -15,7 +15,7 @@ use PieCrust\Mock\MockPieCrust;
 
 class PaginatorTest extends PieCrustTestCase
 {
-    public function paginatorDataProvider()
+    public static function paginatorDataProvider()
     {
         return array(
             array('', 1, 0),
@@ -40,6 +40,7 @@ class PaginatorTest extends PieCrustTestCase
     /**
      * @dataProvider paginatorDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('paginatorDataProvider')]
     public function testPaginator($uri, $pageNumber, $postCount)
     {
         $siteRoot = 'http://example.org/';
@@ -208,7 +209,7 @@ class PaginatorTest extends PieCrustTestCase
         $this->assertExpectedPostsData($expectedIndices, $posts);
     }
 
-    public function fluentFilteringDataProvider()
+    public static function fluentFilteringDataProvider()
     {
         return array(
             array(1, 17, null, array_reverse(range(0, 16))),
@@ -222,6 +223,7 @@ class PaginatorTest extends PieCrustTestCase
     /**
      * @dataProvider fluentFilteringDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('fluentFilteringDataProvider')]
     public function testFluentFiltering($pageNumber, $postCount, $filterFunc, $expectedIndices)
     {
         $pc = new MockPieCrust();
@@ -238,7 +240,7 @@ class PaginatorTest extends PieCrustTestCase
         $this->assertExpectedPostsData($expectedIndices, $it);
     }
 
-    public function previousAndNextPostsDataProvider()
+    public static function previousAndNextPostsDataProvider()
     {
         return array(
             array(1, 0),
@@ -257,6 +259,7 @@ class PaginatorTest extends PieCrustTestCase
     /**
      * @dataProvider previousAndNextPostsDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('previousAndNextPostsDataProvider')]
     public function testPreviousAndNextPosts($postCount, $currentPostIndex)
     {
         $pc = new MockPieCrust();
@@ -294,7 +297,7 @@ class PaginatorTest extends PieCrustTestCase
         }
     }
 
-    public function sortedPaginationDataProvider()
+    public static function sortedPaginationDataProvider()
     {
         return array(
             array(
@@ -330,6 +333,7 @@ class PaginatorTest extends PieCrustTestCase
     /**
      * @dataProvider sortedPaginationDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('sortedPaginationDataProvider')]
     public function testSortedPagination($sortByName, $configSetter, $expectedIndices, $sortByReverse = false)
     {
         $pc = new MockPieCrust();
@@ -367,11 +371,9 @@ class PaginatorTest extends PieCrustTestCase
         }
     }
 
-    /**
-     * @expectedException PieCrust\PieCrustException
-     */
     public function testLockedPageIterator()
     {
+        $this->expectException('PieCrust\PieCrustException');
         $pc = new MockPieCrust();
         $page = new MockPage($pc);
         $paginator = new Paginator($page);
@@ -379,7 +381,7 @@ class PaginatorTest extends PieCrustTestCase
         $paginator->posts()->limit(4);
     }
 
-    public function tagPageDataProvider()
+    public static function tagPageDataProvider()
     {
         return array(
             array(
@@ -420,6 +422,7 @@ class PaginatorTest extends PieCrustTestCase
     /**
      * @dataProvider tagPageDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('tagPageDataProvider')]
     public function testTagPage($pageConfig, $tagging, $expectedIndices)
     {
         $pc = new MockPieCrust();
@@ -447,7 +450,7 @@ class PaginatorTest extends PieCrustTestCase
         $this->assertExpectedPostsData($expectedIndices, $paginator->posts());
     }
 
-    public function categoryPageDataProvider()
+    public static function categoryPageDataProvider()
     {
         return array(
             array(
@@ -491,6 +494,7 @@ class PaginatorTest extends PieCrustTestCase
     /**
      * @dataProvider categoryPageDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('categoryPageDataProvider')]
     public function testCategoryPage($pageConfig, $categorize, $tagging, $expectedIndices)
     {
         $pc = new MockPieCrust();

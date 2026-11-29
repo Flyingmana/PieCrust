@@ -21,11 +21,9 @@ class FormattingTest extends PieCrustTestCase
         $this->assertEquals('Formatted: ### Test Title', $text);
     }
 
-    /**
-     * @expectedException PieCrust\PieCrustException
-     */
     public function testMissingFormatter()
     {
+        $this->expectException('PieCrust\PieCrustException');
         $stub = $this->getApp('mock');
         PieCrustHelper::formatText($stub, '### Test Title', 'missing');
     }
@@ -40,13 +38,12 @@ class FormattingTest extends PieCrustTestCase
         $mockPlugin = new MockPlugin();
         $mockPlugin->formatters = array($third, $first, $second);
 
-        $stub = $this->getMockBuilder('PieCrust\Plugins\PluginLoader')
-                     ->setMethods(array('getPlugins', 'ensureLoaded'))
-                     ->setConstructorArgs(array($app))
-                     ->getMock();
-        $stub->expects($this->any())
-             ->method('getPlugins')
-             ->will($this->returnValue(array($mockPlugin)));
+        $stub = $this->createPartialTestStub(
+            'PieCrust\Plugins\PluginLoader',
+            array('getPlugins', 'ensureLoaded'),
+            array($app));
+        $stub->method('getPlugins')
+             ->willReturn(array($mockPlugin));
 
         $this->assertEquals(array($first, $second, $third), $stub->getFormatters());
     }

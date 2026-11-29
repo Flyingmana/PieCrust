@@ -8,7 +8,7 @@ use PieCrust\Baker\Processors\SimpleFileProcessor;
 
 class SimpleFileProcessorTest extends PieCrustTestCase
 {
-    public function processFileDataProvider()
+    public static function processFileDataProvider()
     {
         return array(
             array(
@@ -32,6 +32,7 @@ class SimpleFileProcessorTest extends PieCrustTestCase
     /**
      * @dataProvider processFileDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('processFileDataProvider')]
     public function testProcessFile($inputExtensions, $outputExtensions, $inputPath, $expectedOutputPath)
     {
         $sfp = new SimpleFileProcessor('test', $inputExtensions, $outputExtensions);

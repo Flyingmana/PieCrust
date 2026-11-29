@@ -15,10 +15,10 @@ This is the first implementation phase, before the PEAR and runtime changes.
 The existing PHPUnit 5.6.8 dependency restricts development installs to PHP
 versions below 8.
 
-- [ ] Record the existing test command, discovered tests and baseline results
+- [x] Record the existing test command, discovered tests and baseline results
   on an available compatible PHP version before changing the test runner.
   Record environment and pre-existing failures rather than masking them.
-- [ ] Select and install a maintained PHPUnit release that runs on PHP 8.4;
+- [x] Select and install a maintained PHPUnit release that runs on PHP 8.4;
   prefer one that also runs on PHP 8.6. Evaluate
   [PHPUnit 13.4](https://phpunit.de/supported-versions.html) first: its
   [13.4.8 package](https://packagist.org/packages/phpunit/phpunit) requires
@@ -32,7 +32,7 @@ versions below 8.
   version need not itself run on 7.1, but the same intended tests must remain
   runnable there. Prove the setup rather than assuming a single lock file
   works on both; request approval if maintaining it is infeasible.
-- [ ] Update test dependency manifests and lock data, test bootstrap,
+- [x] Update test dependency manifests and lock data, test bootstrap,
   configuration, `PieCrustTestCase` and affected test APIs for the chosen
   runners. Preserve test intent and coverage; do not alter production behavior
   or assertions just to make unrelated failures pass.
@@ -43,6 +43,45 @@ versions below 8.
   based on PHPUnit starting. Run the legacy-version test setup on PHP 7.1.
   The full suite must pass at the release gate, not necessarily before the
   runtime upgrade.
+
+Current selection: PHPUnit 12.5 on PHP 8.3 and newer, with PHPUnit 9.6 and 7.5
+available for older runtimes. The 12.5 line is still maintained and supports
+PHP 8.4.0, unlike PHPUnit 13.4.8, while also allowing PHP 8.3 development.
+Clean dependency resolution and runner startup have been checked on PHP 7.1
+and 8.4; PHPUnit 12.5.45 also starts on PHP 8.6.0 with `mbstring` installed.
+After upgrading vfsStream to 1.6.12, PHP 7.1 with PHPUnit 7.5.20 and PHP 7.4
+with PHPUnit 9.6.39 each ran 549 tests with 13 errors, 3 incomplete and 7
+risky tests. PHP 8.4 and 8.6 with PHPUnit 12.5.45 each ran 549 tests with
+14 errors, 3 incomplete and 7 risky tests in one run. The 13 legacy errors
+are among the baseline issues below; the additional PHP 8 error is
+`LessTest::testLess` data set 0, where `leafo/lessphp` uses syntax removed in
+PHP 8. PHP 8.4 and 8.6 also report an `E_STRICT` deprecation at startup.
+One PHP 8.4 run additionally reported an error and a risky unclosed output
+buffer in a tag-page test; that run-to-run difference needs investigation.
+These failures remain visible and are not a claim of PHP 8 support. A
+reproducible per-version lock strategy remains to be verified; the repository
+currently ignores its lock file.
+
+### PHP 7.4 baseline (29 November 2026)
+
+In an isolated PHP 7.4.33 container, with the existing installed dependencies,
+`php vendor/bin/phpunit -c tests/phpunit.xml.dist tests/src` using PHPUnit
+5.6.8 ran 549 tests: 2,403 assertions, 23 errors and 3 incomplete tests.
+The errors below are known baseline issues to defer during the PHPUnit update;
+keep the tests enabled and visible, and revisit them before the release gate.
+
+- `PieCrustBakerTest::testBakePageWithTagList` and `testBakeWithTheme`: virtual
+  filesystem copy errors.
+- `BakerAssistantTest::testBakerAssistant`: `getDirtyTaxonomies()` on null.
+- `CommandTest::testPreparePost` data set 0: missing prepare extension.
+- `DirectoryBakerTest::testEmptyBake`, `testOneFileBake`,
+  `testOneFileBakeInsideKitchen`, `testSkipPattern`, `testUpToDate`,
+  `testForceBake`, `testChainedProcessors`, `testThemeMount` and
+  `testThemeMountOverride`: too few constructor arguments.
+- `DirectoryBakerTest::testProcessingTree`: missing `Log` class.
+- `FormattingTest::testSmartyPantsFormatter`: missing `Michelf\SmartyPants`.
+- `PageBakerTest::testPageWithAsset` data sets 0-7: virtual filesystem copy
+  errors.
 
 ## 1. Establish the baseline
 

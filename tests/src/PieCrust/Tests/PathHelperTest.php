@@ -56,7 +56,7 @@ class PathHelperTest extends PieCrustTestCase
         $this->assertNull($webRoot);
     }
 
-    public function globToRegexDataProvider()
+    public static function globToRegexDataProvider()
     {
         return array(
             array('blah', '/blah/'),
@@ -70,6 +70,7 @@ class PathHelperTest extends PieCrustTestCase
     /**
      * @dataProvider globToRegexDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('globToRegexDataProvider')]
     public function testGlobToRegex($in, $expectedOut)
     {
         $out = PathHelper::globToRegex($in);

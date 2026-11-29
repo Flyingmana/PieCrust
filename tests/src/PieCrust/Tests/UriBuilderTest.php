@@ -13,7 +13,7 @@ use PieCrust\Mock\MockPieCrust;
 
 class UriBuilderTest extends PieCrustTestCase
 {
-    public function buildUriDataProvider()
+    public static function buildUriDataProvider()
     {
         $af1 = array('ext' => 'something');
         $af2 = array('ext' => 'something', 'other' => 'something_else');
@@ -43,6 +43,7 @@ class UriBuilderTest extends PieCrustTestCase
     /**
      * @dataProvider buildUriDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('buildUriDataProvider')]
     public function testBuildUri($relativePath, $expectedUri, $autoFormats = null)
     {
         $pc = new MockPieCrust();
@@ -56,7 +57,7 @@ class UriBuilderTest extends PieCrustTestCase
         $this->assertEquals($expectedUri, $uri);
     }
 
-    public function buildTagUriDataProvider()
+    public static function buildTagUriDataProvider()
     {
         return array(
             array('foo', '/foo'),
@@ -72,6 +73,7 @@ class UriBuilderTest extends PieCrustTestCase
     /**
      * @dataProvider buildTagUriDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('buildTagUriDataProvider')]
     public function testBuildTagUri($tag, $expectedUri)
     {
         $pc = new MockPieCrust();
@@ -80,7 +82,7 @@ class UriBuilderTest extends PieCrustTestCase
         $this->assertEquals($expectedUri, $uri);
     }
 
-    public function buildCategoryUriDataProvider()
+    public static function buildCategoryUriDataProvider()
     {
         return array(
             array('foo', '/foo'),
@@ -92,6 +94,7 @@ class UriBuilderTest extends PieCrustTestCase
     /**
      * @dataProvider buildCategoryUriDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('buildCategoryUriDataProvider')]
     public function testBuildCategoryUri($category, $expectedUri)
     {
         $pc = new MockPieCrust();
@@ -100,7 +103,7 @@ class UriBuilderTest extends PieCrustTestCase
         $this->assertEquals($expectedUri, $uri);
     }
 
-    public function tagSlugifyDataProvider()
+    public static function tagSlugifyDataProvider()
     {
         return array(
             array('foo', 'foo'),
@@ -130,6 +133,7 @@ class UriBuilderTest extends PieCrustTestCase
     /**
      * @dataProvider tagSlugifyDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('tagSlugifyDataProvider')]
     public function testTagSlugify($value, $expectedValue, $slugifyMode = null, $locale = null)
     {
         $fs = MockFileSystem::create();

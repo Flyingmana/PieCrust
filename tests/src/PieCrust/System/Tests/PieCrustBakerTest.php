@@ -264,7 +264,7 @@ EOD;
         );
     }
 
-    public function bakePortableUrlsDataProvider()
+    public static function bakePortableUrlsDataProvider()
     {
         return array(
             array(false, false, 'foo', './', './something/blah.html'),
@@ -290,6 +290,7 @@ EOD;
     /**
      * @dataProvider bakePortableUrlsDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('bakePortableUrlsDataProvider')]
     public function testBakePortableUrls($prettyUrls, $trailingSlash, $url, $expectedSiteRoot, $expectedBlah)
     {
         $contents = <<<EOD
@@ -350,7 +351,7 @@ EOD;
         );
     }
 
-    public function urlFormatsDataProvider()
+    public static function urlFormatsDataProvider()
     {
         return array(
             array(
@@ -389,6 +390,7 @@ EOD
     /**
      * @dataProvider urlFormatsDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('urlFormatsDataProvider')]
     public function testUrlFormats($prettyUrls, $trailingSlash, $expectedContents)
     {
         $fs = MockFileSystem::create();
@@ -469,7 +471,7 @@ EOD
         $this->assertEquals('special', file_get_contents($fs->url('kitchen/_counter/special.css')));
     }
 
-    public function bakeTagPagesDataProvider()
+    public static function bakeTagPagesDataProvider()
     {
         return array(
             array('foo', 'bar', 'foo', 'bar', 'foo', 'bar'),
@@ -497,6 +499,7 @@ EOD
     /**
      * @dataProvider bakeTagPagesDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('bakeTagPagesDataProvider')]
     public function testBakeTagPages($tag1, $tag2, $fileName1, $fileName2, $slug1, $slug2, $slugify = false)
     {
         $config = array('site' => array(
@@ -624,7 +627,7 @@ EOD
         );
     }
 
-    public function bakeCategoryPageDataProvider()
+    public static function bakeCategoryPageDataProvider()
     {
         return array(
             array('foo', 'bar', 'foo', 'bar', 'foo', 'bar'),
@@ -651,6 +654,7 @@ EOD
     /**
      * @dataProvider bakeCategoryPageDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('bakeCategoryPageDataProvider')]
     public function testBakeCategoryPage($cat1, $cat2, $fileName1, $fileName2, $slug1, $slug2, $slugify = false)
     {
         $config = array(

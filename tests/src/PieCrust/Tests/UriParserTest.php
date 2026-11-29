@@ -12,7 +12,7 @@ use PieCrust\Mock\MockFileSystem;
 
 class UriParserTest extends PieCrustTestCase
 {
-    protected function makeUriInfo($uri, $path, $wasPathChecked, $pageNumber = 1, $type = Page::TYPE_REGULAR, $blogKey = null, $key = null, $date = null)
+    protected static function makeUriInfo($uri, $path, $wasPathChecked, $pageNumber = 1, $type = Page::TYPE_REGULAR, $blogKey = null, $key = null, $date = null)
     {
         return array(
                 'uri' => $uri,
@@ -26,7 +26,7 @@ class UriParserTest extends PieCrustTestCase
             );
     }
     
-    public function parseUriDataProvider()
+    public static function parseUriDataProvider()
     {
         $pagesDir = '%pages_dir%';
         $postsDir = '%posts_dir%';
@@ -34,97 +34,97 @@ class UriParserTest extends PieCrustTestCase
             array(
                 array(),
                 '',
-                $this->makeUriInfo('', $pagesDir . '_index.html', true)
+                self::makeUriInfo('', $pagesDir . '_index.html', true)
             ),
             array(
                 array(),
                 '/',
-                $this->makeUriInfo('', $pagesDir . '_index.html', true)
+                self::makeUriInfo('', $pagesDir . '_index.html', true)
             ),
             array(
                 array(),
                 '/2',
-                $this->makeUriInfo('', $pagesDir . '_index.html', true, 2)
+                self::makeUriInfo('', $pagesDir . '_index.html', true, 2)
             ),
             array(
                 array(),
                 '/error500',
-                $this->makeUriInfo('error500', $pagesDir . 'error500.html', true)
+                self::makeUriInfo('error500', $pagesDir . 'error500.html', true)
             ),
             array(
                 array(),
                 '/42things',
-                $this->makeUriInfo('42things', $pagesDir . '42things.html', true)
+                self::makeUriInfo('42things', $pagesDir . '42things.html', true)
             ),
             array(
                 array(),
                 '/existing',
-                $this->makeUriInfo('existing', $pagesDir . 'existing.html', true)
+                self::makeUriInfo('existing', $pagesDir . 'existing.html', true)
             ),
             array(
                 array(),
                 '/ex-is-ting',
-                $this->makeUriInfo('ex-is-ting', $pagesDir . 'ex-is-ting.html', true)
+                self::makeUriInfo('ex-is-ting', $pagesDir . 'ex-is-ting.html', true)
             ),
             array(
                 array(),
                 '/exist_ing',
-                $this->makeUriInfo('exist_ing', $pagesDir . 'exist_ing.html', true)
+                self::makeUriInfo('exist_ing', $pagesDir . 'exist_ing.html', true)
             ),
             array(
                 array(),
                 '/ex-is-ting/2',
-                $this->makeUriInfo('ex-is-ting', $pagesDir . 'ex-is-ting.html', true, 2)
+                self::makeUriInfo('ex-is-ting', $pagesDir . 'ex-is-ting.html', true, 2)
             ),
             array(
                 array(),
                 '/extended.foo',
-                $this->makeUriInfo('extended.foo', $pagesDir . 'extended.foo', true)
+                self::makeUriInfo('extended.foo', $pagesDir . 'extended.foo', true)
             ),
             array(
                 array(),
                 '/extended.foo/2',
-                $this->makeUriInfo('extended.foo', $pagesDir . 'extended.foo', true, 2)
+                self::makeUriInfo('extended.foo', $pagesDir . 'extended.foo', true, 2)
             ),
             array(
                 array(),
                 '/ext-ended.foo/2',
-                $this->makeUriInfo('ext-ended.foo', $pagesDir . 'ext-ended.foo', true, 2)
+                self::makeUriInfo('ext-ended.foo', $pagesDir . 'ext-ended.foo', true, 2)
             ),
             array(
                 array(),
                 '/extend_ed.foo/2',
-                $this->makeUriInfo('extend_ed.foo', $pagesDir . 'extend_ed.foo', true, 2)
+                self::makeUriInfo('extend_ed.foo', $pagesDir . 'extend_ed.foo', true, 2)
             ),
             array(
                 array(),
                 '/cat/something',
-                $this->makeUriInfo('cat/something', $pagesDir . PieCrustDefaults::CATEGORY_PAGE_NAME . '.html', true, 1, Page::TYPE_CATEGORY, 'blog', 'something')
+                self::makeUriInfo('cat/something', $pagesDir . PieCrustDefaults::CATEGORY_PAGE_NAME . '.html', true, 1, Page::TYPE_CATEGORY, 'blog', 'something')
             ),
             array(
                 array(),
                 '/cat/something/2',
-                $this->makeUriInfo('cat/something', $pagesDir . PieCrustDefaults::CATEGORY_PAGE_NAME . '.html', true, 2, Page::TYPE_CATEGORY, 'blog', 'something')
+                self::makeUriInfo('cat/something', $pagesDir . PieCrustDefaults::CATEGORY_PAGE_NAME . '.html', true, 2, Page::TYPE_CATEGORY, 'blog', 'something')
             ),
             array(
                 array(),
                 '/cat/some-thing_',
-                $this->makeUriInfo('cat/some-thing_', $pagesDir . PieCrustDefaults::CATEGORY_PAGE_NAME . '.html', true, 1, Page::TYPE_CATEGORY, 'blog', 'some-thing_')
+                self::makeUriInfo('cat/some-thing_', $pagesDir . PieCrustDefaults::CATEGORY_PAGE_NAME . '.html', true, 1, Page::TYPE_CATEGORY, 'blog', 'some-thing_')
             ),
             array(
                 array(),
                 '/tag/blah',
-                $this->makeUriInfo('tag/blah', $pagesDir . PieCrustDefaults::TAG_PAGE_NAME . '.html', true, 1, Page::TYPE_TAG, 'blog', 'blah')
+                self::makeUriInfo('tag/blah', $pagesDir . PieCrustDefaults::TAG_PAGE_NAME . '.html', true, 1, Page::TYPE_TAG, 'blog', 'blah')
             ),
             array(
                 array(),
                 '/tag/blah/2',
-                $this->makeUriInfo('tag/blah', $pagesDir . PieCrustDefaults::TAG_PAGE_NAME . '.html', true, 2, Page::TYPE_TAG, 'blog', 'blah')
+                self::makeUriInfo('tag/blah', $pagesDir . PieCrustDefaults::TAG_PAGE_NAME . '.html', true, 2, Page::TYPE_TAG, 'blog', 'blah')
             ),
             array(
                 array(),
                 '/tag/bl_ah-h',
-                $this->makeUriInfo('tag/bl_ah-h', $pagesDir . PieCrustDefaults::TAG_PAGE_NAME . '.html', true, 1, Page::TYPE_TAG, 'blog', 'bl_ah-h')
+                self::makeUriInfo('tag/bl_ah-h', $pagesDir . PieCrustDefaults::TAG_PAGE_NAME . '.html', true, 1, Page::TYPE_TAG, 'blog', 'bl_ah-h')
             ),
             array(
                 array(),
@@ -149,21 +149,21 @@ class UriParserTest extends PieCrustTestCase
             array(
                 array(),
                 '2011/02/03/some-post',
-                $this->makeUriInfo('2011/02/03/some-post', $postsDir . '2011-02-03_some-post.html', false, 1, Page::TYPE_POST, 'blog', null, mktime(0, 0, 0, 2, 3, 2011))
+                self::makeUriInfo('2011/02/03/some-post', $postsDir . '2011-02-03_some-post.html', false, 1, Page::TYPE_POST, 'blog', null, mktime(0, 0, 0, 2, 3, 2011))
             ),
             array(
                 array(
                     'site' => array('blogs' => array('blogone', 'blogtwo'))
                 ),
                 '/blogone/2011/02/03/some-post',
-                $this->makeUriInfo('blogone/2011/02/03/some-post', $postsDir . 'blogone/2011-02-03_some-post.html', false, 1, Page::TYPE_POST, 'blogone', null, mktime(0, 0, 0, 2, 3, 2011))
+                self::makeUriInfo('blogone/2011/02/03/some-post', $postsDir . 'blogone/2011-02-03_some-post.html', false, 1, Page::TYPE_POST, 'blogone', null, mktime(0, 0, 0, 2, 3, 2011))
             ),
             array(
                 array(
                     'site' => array('blogs' => array('blogone', 'blogtwo'))
                 ),
                 '/blogtwo/2011/02/03/some-post',
-                $this->makeUriInfo('blogtwo/2011/02/03/some-post', $postsDir . 'blogtwo/2011-02-03_some-post.html', false, 1, Page::TYPE_POST, 'blogtwo', null, mktime(0, 0, 0, 2, 3, 2011))
+                self::makeUriInfo('blogtwo/2011/02/03/some-post', $postsDir . 'blogtwo/2011-02-03_some-post.html', false, 1, Page::TYPE_POST, 'blogtwo', null, mktime(0, 0, 0, 2, 3, 2011))
             )
          );
     }
@@ -171,6 +171,7 @@ class UriParserTest extends PieCrustTestCase
     /**
      * @dataProvider parseUriDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('parseUriDataProvider')]
     public function testParseUri($config, $uri, $expectedUriInfo)
     {
         if (!isset($config['site']))
@@ -221,7 +222,7 @@ class UriParserTest extends PieCrustTestCase
         $pc = new PieCrust(array('root' => $fs->getAppRoot(), 'cache' => false));
         $uriInfo = UriParser::parseUri($pc, '/existing-page');
         $this->assertEquals(
-            $this->makeUriInfo('existing-page', $fs->url('kitchen/_content/pages/existing-page.html'), true),
+            self::makeUriInfo('existing-page', $fs->url('kitchen/_content/pages/existing-page.html'), true),
             $uriInfo
         );
     }
@@ -236,7 +237,7 @@ class UriParserTest extends PieCrustTestCase
         $this->assertNull($uriInfo);
     }
 
-    public function parseAutoFormatUrisDataProvider()
+    public static function parseAutoFormatUrisDataProvider()
     {
         $pagesDir = '%pages_dir%';
         $postsDir = '%posts_dir%';
@@ -244,62 +245,62 @@ class UriParserTest extends PieCrustTestCase
             array(
                 array(),
                 '/',
-                $this->makeUriInfo('', $pagesDir . '_index.md', true)
+                self::makeUriInfo('', $pagesDir . '_index.md', true)
             ),
             array(
                 array(),
                 'markdown/page',
-                $this->makeUriInfo('markdown/page', $pagesDir . 'markdown/page.md', true)
+                self::makeUriInfo('markdown/page', $pagesDir . 'markdown/page.md', true)
             ),
             array(
                 array(),
                 'textile/page',
-                $this->makeUriInfo('textile/page', $pagesDir . 'textile/page.text', true)
+                self::makeUriInfo('textile/page', $pagesDir . 'textile/page.text', true)
             ),
             array(
                 array(),
                 'normal/page',
-                $this->makeUriInfo('normal/page', $pagesDir . 'normal/page.html', true)
+                self::makeUriInfo('normal/page', $pagesDir . 'normal/page.html', true)
             ),
             array(
                 array(),
                 '/cat/something',
-                $this->makeUriInfo('cat/something', $pagesDir . PieCrustDefaults::CATEGORY_PAGE_NAME . '.md', true, 1, Page::TYPE_CATEGORY, 'blog', 'something')
+                self::makeUriInfo('cat/something', $pagesDir . PieCrustDefaults::CATEGORY_PAGE_NAME . '.md', true, 1, Page::TYPE_CATEGORY, 'blog', 'something')
             ),
             array(
                 array(),
                 '/cat/something/2',
-                $this->makeUriInfo('cat/something', $pagesDir . PieCrustDefaults::CATEGORY_PAGE_NAME . '.md', true, 2, Page::TYPE_CATEGORY, 'blog', 'something')
+                self::makeUriInfo('cat/something', $pagesDir . PieCrustDefaults::CATEGORY_PAGE_NAME . '.md', true, 2, Page::TYPE_CATEGORY, 'blog', 'something')
             ),
             array(
                 array(),
                 '/cat/some-thing_',
-                $this->makeUriInfo('cat/some-thing_', $pagesDir . PieCrustDefaults::CATEGORY_PAGE_NAME . '.md', true, 1, Page::TYPE_CATEGORY, 'blog', 'some-thing_')
+                self::makeUriInfo('cat/some-thing_', $pagesDir . PieCrustDefaults::CATEGORY_PAGE_NAME . '.md', true, 1, Page::TYPE_CATEGORY, 'blog', 'some-thing_')
             ),
             array(
                 array(),
                 '/tag/blah',
-                $this->makeUriInfo('tag/blah', $pagesDir . PieCrustDefaults::TAG_PAGE_NAME . '.md', true, 1, Page::TYPE_TAG, 'blog', 'blah')
+                self::makeUriInfo('tag/blah', $pagesDir . PieCrustDefaults::TAG_PAGE_NAME . '.md', true, 1, Page::TYPE_TAG, 'blog', 'blah')
             ),
             array(
                 array(),
                 '/tag/blah/2',
-                $this->makeUriInfo('tag/blah', $pagesDir . PieCrustDefaults::TAG_PAGE_NAME . '.md', true, 2, Page::TYPE_TAG, 'blog', 'blah')
+                self::makeUriInfo('tag/blah', $pagesDir . PieCrustDefaults::TAG_PAGE_NAME . '.md', true, 2, Page::TYPE_TAG, 'blog', 'blah')
             ),
             array(
                 array(),
                 '/tag/bl_ah-h',
-                $this->makeUriInfo('tag/bl_ah-h', $pagesDir . PieCrustDefaults::TAG_PAGE_NAME . '.md', true, 1, Page::TYPE_TAG, 'blog', 'bl_ah-h')
+                self::makeUriInfo('tag/bl_ah-h', $pagesDir . PieCrustDefaults::TAG_PAGE_NAME . '.md', true, 1, Page::TYPE_TAG, 'blog', 'bl_ah-h')
             ),
             array(
                 array(),
                 '2011/02/03/some-post',
-                $this->makeUriInfo('2011/02/03/some-post', $postsDir . '2011-02-03_some-post.md', false, 1, Page::TYPE_POST, 'blog', null, mktime(0, 0, 0, 2, 3, 2011))
+                self::makeUriInfo('2011/02/03/some-post', $postsDir . '2011-02-03_some-post.md', false, 1, Page::TYPE_POST, 'blog', null, mktime(0, 0, 0, 2, 3, 2011))
             ),
             array(
                 array(),
                 '2011/02/04/other-post',
-                $this->makeUriInfo('2011/02/04/other-post', $postsDir . '2011-02-04_other-post.text', false, 1, Page::TYPE_POST, 'blog', null, mktime(0, 0, 0, 2, 4, 2011))
+                self::makeUriInfo('2011/02/04/other-post', $postsDir . '2011-02-04_other-post.text', false, 1, Page::TYPE_POST, 'blog', null, mktime(0, 0, 0, 2, 4, 2011))
             )
         );
     }
@@ -307,6 +308,7 @@ class UriParserTest extends PieCrustTestCase
     /**
      * @dataProvider parseAutoFormatUrisDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('parseAutoFormatUrisDataProvider')]
     public function testParseAutoFormatUris($config, $uri, $expectedUriInfo)
     {
         if (!isset($config['site']))

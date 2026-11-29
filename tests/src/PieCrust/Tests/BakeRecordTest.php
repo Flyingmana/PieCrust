@@ -13,7 +13,7 @@ use PieCrust\Mock\MockPieCrust;
 
 class BakeRecordTest extends PieCrustTestCase
 {
-    public function getDirtyTaxonomiesDataProvider()
+    public static function getDirtyTaxonomiesDataProvider()
     {
         return array(
             array(
@@ -174,6 +174,7 @@ class BakeRecordTest extends PieCrustTestCase
     /**
      * @dataProvider getDirtyTaxonomiesDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getDirtyTaxonomiesDataProvider')]
     public function testGetDirtyTaxonomies($oldRecord, $currentRecord, $expectedTaxonomies)
     {
         $app = new MockPieCrust();
